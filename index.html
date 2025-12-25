@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESCAPE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- タイトル画面 -->
+        <div id="title-screen" class="screen active">
+            <div class="title-content">
+                <h1 class="game-title">ESCAPE</h1>
+                <p class="subtitle">- Run away from the dark house -</p>
+                <div class="instructions">
+                    <p>■ Find the key and escape from the house</p>
+                    <p>■ If it catches you, game over</p>
+                    <p>■ Press SPACE to open doors</p>
+                </div>
+                <button id="start-btn" class="game-btn">START GAME</button>
+                <div class="controls-info">
+                    <p>【HOW TO PLAY】</p>
+                    <p>Move: ↑↓←→ or WASD</p>
+                    <p>Door / Locker: SPACE</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ゲーム画面 -->
+        <div id="game-screen" class="screen">
+            <div id="game-header">
+                <div id="floor-indicator">2F</div>
+                <div id="room-name">寝室</div>
+                <div id="key-status">🔑: 未取得</div>
+            </div>
+            <canvas id="game-canvas" width="800" height="600"></canvas>
+            <div id="message-box"></div>
+            <!-- 吹き出し -->
+            <div id="dialogue-box" class="dialogue-hidden">
+                <div id="dialogue-text"></div>
+                <div id="dialogue-prompt">▼ Press SPACE</div>
+            </div>
+        </div>
+
+        <!-- ゲームオーバー画面 -->
+        <div id="gameover-screen" class="screen">
+            <div class="screen-content gameover-content">
+                <h1 class="gameover-title">GAME OVER</h1>
+                <p class="gameover-text">It caught you...</p>
+                <button id="retry-btn" class="game-btn">TRY AGAIN</button>
+            </div>
+        </div>
+
+        <!-- クリア画面 -->
+        <div id="clear-screen" class="screen">
+            <div class="screen-content clear-content">
+                <h1 class="clear-title">YOU ESCAPED!</h1>
+                <p class="clear-text">You got out of the house!</p>
+                <p id="clear-time"></p>
+                <button id="replay-btn" class="game-btn">PLAY AGAIN</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
+
+
